@@ -7,7 +7,15 @@ import re
 from datetime import datetime
 from streamlit_mic_recorder import speech_to_text
 from supabase import create_client
-from google.colab import userdata
+import os
+
+def get_config_secret(name):
+    try:
+        return st.secrets[name]
+    except Exception:
+        return os.environ.get(name)
+
+
 
 # ==========================================
 # 1. KONFIGURASI DAN KONEKSI SUPABASE
@@ -21,8 +29,8 @@ st.set_page_config(
 
 @st.cache_resource
 def get_supabase():
-    url = userdata.get("SUPABASE_URL")
-    key = userdata.get("SUPABASE_SECRET_KEY")
+    url = get_config_secret("SUPABASE_URL")
+    key = get_config_secret("SUPABASE_SECRET_KEY")
 
     if not url or not key:
         raise RuntimeError(
